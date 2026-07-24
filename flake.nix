@@ -20,11 +20,11 @@
     nixosModules.de.imports = [ ./desktop.nix ];
 
     # nixos machines cfg
-    nixosModules.t1.imports = [ nixosModules.os nixosModules.me ./t1 nixosModules.de ];
+    nixosModules.t1.imports = [ nixosModules.os nixosModules.me ./t1];
     nixosModules.ws.imports = [ nixosModules.os nixosModules.me inputs.os-wsl.modules.default ./wsl.nix ];
     
     # nixos machines entry points (used by nixos-rebuild command)
-    nixosConfigurations.t1  = lib.os "26.05" nixosModules.t1 homeModules.D;
+    nixosConfigurations.t1  = lib.os "26.05" nixosModules.t1 homeModule.I;
     nixosConfigurations.ws  = lib.os "26.05" nixosModules.ws homeModules.D;
 
     lib.os = version: cfg: hm-cfg: inputs."v${lib.v2i version}".lib.nixosSystem {
