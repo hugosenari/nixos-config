@@ -1,6 +1,6 @@
 {
   description = "Hugosenari Hosts";
-
+  inputs.os-wsl.url = "github:nix-community/NixOS-WSL/main";
   inputs.v26_05.url = "github:NixOS/nixpkgs/nixos-26.05";
   inputs.h26_05.url = "github:nix-community/home-manager";
   inputs.h26_05.inputs.nixpkgs.follows = "v26_05";
@@ -21,6 +21,7 @@
 
     # nixos machines cfg
     nixosModules.t1.imports = [ nixosModules.os nixosModules.me ./t1 nixosModules.de ];
+    nixosModules.ws.imports = [ nixosModules.os nixosModules.me inputs.os-wsl.modules.default ./wsl.nix ];
     
     # nixos machines entry points (used by nixos-rebuild command)
     nixosConfigurations.t1  = lib.os "26.05" nixosModules.t1 homeModules.D;
