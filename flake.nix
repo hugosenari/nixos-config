@@ -25,6 +25,7 @@
     
     # nixos machines entry points (used by nixos-rebuild command)
     nixosConfigurations.t1  = lib.os "26.05" nixosModules.t1 homeModules.D;
+    nixosConfigurations.ws  = lib.os "26.05" nixosModules.ws homeMpdules.D;
 
     lib.os = version: cfg: hm-cfg: inputs."v${lib.v2i version}".lib.nixosSystem {
       system  = "x86_64-linux";
