@@ -1,6 +1,5 @@
 { pkgs, ...}:
 {
-  imports = [ ./espanso.nix ];
   xdg.enable = true;
   programs.gnome-shell.enable   = true;
   programs.gnome-shell.extensions = [

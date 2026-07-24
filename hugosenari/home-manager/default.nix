@@ -11,7 +11,7 @@ let
   };
 in
 {
-  imports = [ ./git.nix ./nvim.nix ./kbpass.nix ];
+  imports = [ ./git.nix ./kbpass.nix ./nvim.nix ];
   home.stateVersion  = "25.05";
   home.homeDirectory = "/home/hugosenari";
   home.username      = "hugosenari";
@@ -25,8 +25,6 @@ in
   programs.fish.enable               = true;
   programs.fish.plugins              = [ fish-completion-sync  ];
   programs.home-manager.enable       = true;
-  programs.htop.enable               = true;
-  programs.jq.enable                 = true;
   programs.ssh.enable                = true;
   services.kbfs.enable               = true;
   services.keybase.enable            = true;
