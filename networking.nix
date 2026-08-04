@@ -1,6 +1,17 @@
 {lib, ...}:
 {
-  services.nscd.enable   = false;                  # no local dns
+  imports = [ {
+    options.services.resolved.settings.Resolve.MulticastDNS = lib.mkOption {
+      default = "no";
+      example = "yes";
+      type = lib.types.enum [
+        "yes"
+        "no"
+      ];
+    };
+  }];
+  services.resolved.enable = true;
+  services.resolved.settings.Resolve.MulticastDNS = "yes"; 
   system.nssModules      = lib.mkForce [];         # no nss modules please
   networking.enableIPv6  = true;                   # yes IPv6
   networking.search      = ["localhost" "ka.gy"];  # we are ka.gy
