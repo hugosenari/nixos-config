@@ -41,9 +41,8 @@
   # server SSH config
   services.openssh.enable      = true;      # login over network
   services.openssh.listenAddresses = [
-    {addr = "0.0.0.0"; port = 22; }
-    {addr = "[fe80::4a28:acb2:86f:bbf4]";    port = 22; }
-    {addr = "[2804:3bb4:19f:f800:1dc2:89c1:1bf3:1439]";    port = 22; }
+    {addr = "0.0.0.0";             port = 22; }
+    {addr = "[00:00:00:00:00:00]"; port = 22; }
   ];
   # TPM2 Authorities that I trust (all ka.gy machines)
   services.openssh.extraConfig = "\nTrustedUserCAKeys ${./ssh.ka.gy.pub}\n"; 
