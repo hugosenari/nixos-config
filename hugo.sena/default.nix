@@ -1,6 +1,6 @@
 {pkgs, ...}: 
 let user = "hugo.sena";
-{
+in {
   users.groups.${user} = {};
   users.groups.docker.members = [ user ];
   nix.settings.trusted-users  = [ user ];
