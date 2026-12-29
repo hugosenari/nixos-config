@@ -9,7 +9,7 @@
     # user home-manager cfg
     homeModules.I.imports   = [ ./hugosenari/home-manager ];
     homeModules.D.imports   = [ homeModules.I ./hugosenari/home-manager/desktop.nix ];
-    homeConfigurations.hugo_sena = lib.hm ./hugo.sena/home-manager.nix;
+    homeConfigurations.hs   = "26.11" lib.hm ./hugo.sena/home-manager.nix;
 
     # user cfg
     nixosModules.me.imports = [ ./hugosenari ];
