@@ -12,6 +12,7 @@
 
     # user cfg
     nixosModules.me.imports = [ ./hugosenari ];
+    nixosModules.hs.imports = [ ./hugo.sena  ];
 
     # nixos cfg
     nixosModules.os.imports = [ ./base.nix ./networking.nix ./nix.nix ];
@@ -20,7 +21,7 @@
     nixosModules.de.imports = [ ./desktop.nix ];
 
     # nixos machines cfg
-    nixosModules.t1.imports = [ nixosModules.os nixosModules.me ./t1];
+    nixosModules.t1.imports = [ nixosModules.os nixosModules.me nixosModules.hs ./t1];
     nixosModules.ws.imports = [ nixosModules.os nixosModules.me inputs.os-wsl.nixosModules.default ./wsl.nix ];
     
     # nixos machines entry points (used by nixos-rebuild command)
