@@ -42,8 +42,9 @@
     };
     lib.v2i = version: builtins.replaceStrings ["."] ["_"] version; 
     lib.hm  = version: cfg: inputs."h${lib.v2i version}".lib.homeManagerConfiguration {
-      extraSpecialArgs.inputs  = inputs;
+      pkgs = inputs."v${lib.v2i version}".legacyPackages.x86_64-linux;
       modules = [ cfg ];
+      extraSpecialArgs.inputs  = inputs;
     };
   };
 }
