@@ -1,5 +1,5 @@
 {pkgs, ...}: 
-let user = "hugo.sena"
+let user = "hugo.sena";
 {
   users.groups.${user} = {};
   users.groups.docker.members = [ user ];
