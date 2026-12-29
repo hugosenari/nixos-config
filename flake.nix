@@ -9,6 +9,7 @@
     # user home-manager cfg
     homeModules.I.imports   = [ ./hugosenari/home-manager ];
     homeModules.D.imports   = [ homeModules.I ./hugosenari/home-manager/desktop.nix ];
+    homeConfigurations.hugo_sena = lib.hm ./hugo.sena/home-manager.nix;
 
     # user cfg
     nixosModules.me.imports = [ ./hugosenari ];
@@ -35,9 +36,14 @@
         { system.stateVersion = version; }
         cfg
       	inputs."h${lib.v2i version}".nixosModules.home-manager
-        { home-manager.users.hugosenari = hm-cfg; }
+        { home-manager.users.hugosenari  = hm-cfg; }
+        { home-manager.users."hugo.sena" = hm-cfg; }
       ];
     };
     lib.v2i = version: builtins.replaceStrings ["."] ["_"] version; 
+    lib.hm  = version: cfg: inputs."h${lib.v2i version}".lib.homeManagerConfiguration {
+      extraSpecialArgs.inputs  = inputs;
+      modules = [ cfg ];
+    };
   };
 }
