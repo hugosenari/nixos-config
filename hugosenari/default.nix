@@ -17,7 +17,7 @@
   systemd.user.services.id-ecdsa-signer.script = ''
     export LIBTMP2_PATH=/run/current-system/sw/lib/libtpm2_pkcs11.so
     export PATH=${pkgs.openssh}/bin:$PATH
-    export SSH_ASKPASS=/home/hugosenari/.ssh/ask_p
+    export SSH_ASKPASS=$HOME/.ssh/ask_p
     ssh-keygen \
       -s <(ssh-keygen -D $LIBTMP2_PATH) \
       -D $LIBTMP2_PATH \
@@ -25,6 +25,6 @@
       -I "$(hostname)" \
       -n nix-ssh,$USER \
       -z 1 \
-      /home/hugosenari/.ssh/id_ecdsa.pub
+      $HOME/.ssh/id_ecdsa.pub
   '';
 }
