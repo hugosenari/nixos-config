@@ -93,12 +93,6 @@ in
   nix.registry.nixpkgs.to.type   = "github";
   nixpkgs.config.allowUnfree     = true;
   targets.genericLinux.enable    = true;
-  # CapsLock → Esc. Neste box o desktop é GNOME em Wayland: o compositor não
-  # lê /etc/X11/xorg.conf.d (via systemd-localed), então o canal é o xkb-options
-  # do dconf — vale para sessões Wayland e Xorg do mesmo usuário.
-  dconf.settings."org.gnome.desktop.input-sources" = {
-    xkb-options = [ "caps:esc" ];
-  };
   programs.direnv.config.global.hide_env_diff = true;
   programs.direnv.enable             = true;
   programs.bash.enable               = true;
