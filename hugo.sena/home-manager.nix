@@ -114,7 +114,7 @@ in
   programs.git.signing.format        = "ssh";
   programs.git.signing.key           = "~/.ssh/id_tpm_github.pub";
   programs.git.signing.signByDefault = true;
-  programs.git.settings.gpg.ssh.allowedSignersFile = "${allowedSigners}";
+  #programs.git.settings.gpg.ssh.allowedSignersFile = "${allowedSigners}";
   programs.ssh.enable                = true;
   programs.ssh.enableDefaultConfig   = false;
   # generate key by yourself https://dev.classmethod.jp/en/articles/dafujii-tpm2-pkcs11-github-ssh/
