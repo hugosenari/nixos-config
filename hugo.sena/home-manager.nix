@@ -5,7 +5,7 @@ let
   # Formato do allowed_signers: "<principal> <chave pública>". A chave sai do .pub copiado para
   # este diretório, para que `git verify-commit` valide assinaturas SSH sem config manual.
   allowedSigners = pkgs.writeText "allowed_signers" "${user}@totvs.com.br ${
-    lib.removeSuffix "\n" (builtins.readFile ./id_tpm_github_SPON010131739.pub)
+    lib.removeSuffix "\n" (builtins.readFile ./id_tpm_t1.pub)
   }\n";
 in
 {
@@ -114,7 +114,7 @@ in
   programs.git.signing.format        = "ssh";
   programs.git.signing.key           = "~/.ssh/id_tpm_github.pub";
   programs.git.signing.signByDefault = true;
-  #programs.git.settings.gpg.ssh.allowedSignersFile = "${allowedSigners}";
+  programs.git.settings.gpg.ssh.allowedSignersFile = "${allowedSigners}";
   programs.ssh.enable                = true;
   programs.ssh.enableDefaultConfig   = false;
   # generate key by yourself https://dev.classmethod.jp/en/articles/dafujii-tpm2-pkcs11-github-ssh/
