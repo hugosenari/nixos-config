@@ -112,7 +112,7 @@ in
   programs.git.settings.user.email   = "${user}@totvs.com.br";
 
   programs.git.signing.format        = "ssh";
-  programs.git.signing.key           = "~/.ssh/id_tpm_github.pub";
+  programs.git.signing.key           = "~/.ssh/id_tpm_t1.pub";
   programs.git.signing.signByDefault = true;
   programs.git.settings.gpg.ssh.allowedSignersFile = "${allowedSigners}";
   programs.ssh.enable                = true;
@@ -120,7 +120,7 @@ in
   # generate key by yourself https://dev.classmethod.jp/en/articles/dafujii-tpm2-pkcs11-github-ssh/
   programs.ssh.settings."github.com" = {
     PKCS11Provider = "${pkgs.tpm2-pkcs11}/lib/libtpm2_pkcs11.so";
-    IdentityFile   =  "~/.ssh/id_tpm_github.pub";
+    IdentityFile   =  "~/.ssh/id_tpm_t1.pub";
     IdentitiesOnly = "yes";
   };
 }
