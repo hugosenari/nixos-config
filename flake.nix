@@ -1,9 +1,9 @@
 {
   description = "Hugosenari Hosts";
   inputs.os-wsl.url = "github:nix-community/NixOS-WSL/main";
-  inputs.v26_05.url = "github:NixOS/nixpkgs/nixos-26.05";
-  inputs.h26_05.url = "github:nix-community/home-manager";
-  inputs.h26_05.inputs.nixpkgs.follows = "v26_05";
+  inputs.v26_11.url = "github:NixOS/nixpkgs/nixos-26.11";
+  inputs.h26_11.url = "github:nix-community/home-manager/release-26.11";
+  inputs.h26_11.inputs.nixpkgs.follows = "v26_11";
 
   outputs = inputs: rec {
     # user home-manager cfg
@@ -24,8 +24,8 @@
     nixosModules.ws.imports = [ nixosModules.os nixosModules.me inputs.os-wsl.nixosModules.default ./wsl.nix ];
     
     # nixos machines entry points (used by nixos-rebuild command)
-    nixosConfigurations.t1  = lib.os "26.05" nixosModules.t1 homeModules.I;
-    nixosConfigurations.ws  = lib.os "26.05" nixosModules.ws homeModules.D;
+    nixosConfigurations.t1  = lib.os "26.11" nixosModules.t1 homeModules.I;
+    nixosConfigurations.ws  = lib.os "26.11" nixosModules.ws homeModules.D;
 
     lib.os = version: cfg: hm-cfg: inputs."v${lib.v2i version}".lib.nixosSystem {
       system  = "x86_64-linux";
