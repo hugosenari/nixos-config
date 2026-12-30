@@ -37,7 +37,6 @@
         cfg
       	inputs."h${lib.v2i version}".nixosModules.home-manager
         { home-manager.users.hugosenari  = hm-cfg; }
-        { home-manager.users."hugo.sena" = hm-cfg; }
       ];
     };
     lib.v2i = version: builtins.replaceStrings ["."] ["_"] version; 

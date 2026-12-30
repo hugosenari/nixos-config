@@ -13,7 +13,7 @@ in
 {
   imports = [ ./git.nix ./kbpass.nix ./nvim.nix ];
   home.stateVersion  = "25.05";
-  #home.homeDirectory = "/home/hugosenari";
+  home.homeDirectory = "/home/hugosenari";
   home.username      = "hugosenari";
   home.packages      = [ pkgs.openconnect ]; 
   home.sessionVariables.EDITOR = "vim";
